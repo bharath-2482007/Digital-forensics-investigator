@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberTrace X · Digital Forensics Assistant</title>
+  <meta name="description" content="CyberTrace X helps you read computer logs, fix clock differences, spot attacks, find missing logs, and check every proof in plain English." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sleek Blue Atmospheric Light Beams -->
+  <div class="bg-beams" aria-hidden="true">
+    <div class="beam beam-1"></div>
+    <div class="beam beam-2"></div>
+    <div class="beam beam-3"></div>
+  </div>
+
+  <!-- Full-Screen Login / Sign-Up Gate -->
+  <section class="auth-screen" id="authScreen" aria-label="Sign in to CyberTrace X">
+    <div class="auth-card">
+      <div class="auth-left">
+        <div class="auth-brand">
+          <div class="brand-shield" style="margin:0; width:50px; height:50px;" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+              <path d="M18 3L5 8.5V17.5C5 25.4 10.6 31.8 18 34C25.4 31.8 31 25.4 31 17.5V8.5L18 3Z" fill="url(#shieldGradAuth)" stroke="#60a5fa" stroke-width="1.6"/>
+              <path d="M13 17C13 14.2 15.2 12 18 12C20.8 12 23 14.2 23 17V20" stroke="#e0f2fe" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M15.5 17.5C15.5 16.1 16.6 15 18 15C19.4 15 20.5 16.1 20.5 17.5V22.5" stroke="#bae6fd" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M18 17.5V24.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="shieldGradAuth" x1="5" y1="3" x2="31" y2="34" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#1d4ed8" stop-opacity="0.72"/>
+                  <stop offset="1" stop-color="#0ea5e9" stop-opacity="0.25"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title" style="font-size:23px;">CyberTrace<span class="brand-x">X</span></div>
+            <div class="brand-sub">Digital Forensics Assistant</div>
+          </div>
+        </div>
+
+        <h1 class="auth-hero-title">Sign in to save &amp; revisit every investigation.</h1>
+        <p class="auth-hero-desc">Each account keeps its own private history of checked logs, clock fixes, warning maps, missing-log notes, proof tests, and reports.</p>
+
+        <div class="auth-features">
+          <div class="auth-feat"><span class="status-dot-blue"></span><span><strong>Personal History:</strong> Reopen any past log check with one click.</span></div>
+          <div class="auth-feat"><span class="status-dot-blue"></span><span><strong>Saved Clues &amp; Reports:</strong> Keep removed-clue tests and clock settings.</span></div>
+          <div class="auth-feat"><span class="status-dot-green"></span><span><strong>Private &amp; Local:</strong> Stored right inside this browser with hashed passwords.</span></div>
+        </div>
+
+        <div class="auth-demo-box">
+          <div class="small muted">Want to try it right away?</div>
+          <div class="mono small" style="color:#bae6fd; margin:4px 0 8px;">investigator@cybertrace.local &nbsp;/&nbsp; cyber123</div>
+          <button type="button" class="btn btn-sm btn-primary" id="btnUseDemoAccount">Fill &amp; Enter Demo Account →</button>
+        </div>
+      </div>
+
+      <div class="auth-right">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" id="authTabLogin" role="tab" aria-selected="true">Sign In</button>
+          <button type="button" class="auth-tab" id="authTabSignup" role="tab" aria-selected="false">Create Account</button>
+        </div>
+
+        <div class="auth-error" id="authError" role="alert" style="display:none;"></div>
+
+        <!-- Sign In Form -->
+        <form id="loginForm" class="auth-form" autocomplete="on">
+          <label class="auth-label">
+            <span>Email Address</span>
+            <input type="email" id="loginEmail" class="input auth-input" placeholder="you@example.com" required />
+          </label>
+          <label class="auth-label">
+            <span>Password</span>
+            <div class="auth-pass-wrap">
+              <input type="password" id="loginPassword" class="input auth-input" placeholder="Enter your password" required />
+              <button type="button" class="pass-eye" data-toggle-pass="loginPassword" aria-label="Show password">Show</button>
+            </div>
+          </label>
+          <label class="auth-check">
+            <input type="checkbox" id="loginRemember" checked />
+            <span>Keep me signed in on this browser</span>
+          </label>
+          <button type="submit" class="btn btn-primary auth-submit">Sign In to Dashboard →</button>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="signupForm" class="auth-form" style="display:none;" autocomplete="on">
+          <label class="auth-label">
+            <span>Full Name</span>
+            <input type="text" id="signupName" class="input auth-input" placeholder="e.g., Priya Sharma" required />
+          </label>
+          <label class="auth-label">
+            <span>Email Address</span>
+            <input type="email" id="signupEmail" class="input auth-input" placeholder="priya@example.com" required />
+          </label>
+          <label class="auth-label">
+            <span>Role / Title</span>
+            <select id="signupRole" class="input auth-input">
+              <option value="Investigator">Investigator</option>
+              <option value="Security Analyst">Security Analyst</option>
+              <option value="IT Administrator">IT Administrator</option>
+              <option value="Student / Researcher">Student / Researcher</option>
+              <option value="Reviewer">Reviewer</option>
+            </select>
+          </label>
+          <label class="auth-label">
+            <span>Password (6+ characters)</span>
+            <div class="auth-pass-wrap">
+              <input type="password" id="signupPassword" class="input auth-input" placeholder="Create a password" minlength="6" required />
+              <button type="button" class="pass-eye" data-toggle-pass="signupPassword" aria-label="Show password">Show</button>
+            </div>
+          </label>
+          <label class="auth-check">
+            <input type="checkbox" id="signupRemember" checked />
+            <span>Keep me signed in on this browser</span>
+          </label>
+          <button type="submit" class="btn btn-primary auth-submit">Create Account &amp; Enter →</button>
+        </form>
+
+        <div class="auth-foot-note">
+          Passwords are saved as salted SHA-256 hashes. No data leaves your computer.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell" id="appShell" style="display:none;">
+    <!-- Full-Height Frosted Glass Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-shield" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <path d="M18 3L5 8.5V17.5C5 25.4 10.6 31.8 18 34C25.4 31.8 31 25.4 31 17.5V8.5L18 3Z" fill="url(#shieldGrad)" stroke="#60a5fa" stroke-width="1.6"/>
+            <path d="M13 17C13 14.2 15.2 12 18 12C20.8 12 23 14.2 23 17V20" stroke="#e0f2fe" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M15.5 17.5C15.5 16.1 16.6 15 18 15C19.4 15 20.5 16.1 20.5 17.5V22.5" stroke="#bae6fd" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M18 17.5V24.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M11 19.5C11.4 22.8 13.8 25.2 17 26" stroke="#7dd3fc" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M25 19C24.8 21.5 23.6 23.7 21.6 25" stroke="#7dd3fc" stroke-width="1.3" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="shieldGrad" x1="5" y1="3" x2="31" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#1d4ed8" stop-opacity="0.72"/>
+                <stop offset="1" stop-color="#0ea5e9" stop-opacity="0.25"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-title">CyberTrace<span class="brand-x">X</span></div>
+        <div class="brand-sub">Digital Forensics Assistant</div>
+      </div>
+
+      <nav class="nav-list" id="navList" aria-label="Main Navigation">
+        <button class="nav-item active" data-nav="command">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1V9.5z"/></svg>
+          Dashboard
+        </button>
+
+        <button class="nav-item" data-nav="ingest">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+          Log Reader
+          <span class="nav-badge" id="badge-ingest">0</span>
+        </button>
+
+        <button class="nav-item" data-nav="time">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+          Time Order
+          <span class="nav-badge" id="badge-time">—</span>
+        </button>
+
+        <button class="nav-item" data-nav="threats">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Alerts &amp; Map
+          <span class="nav-badge red" id="badge-threats">0</span>
+        </button>
+
+        <button class="nav-item" data-nav="noise">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          Noise Filter
+          <span class="nav-badge blue" id="badge-noise">0</span>
+        </button>
+
+        <button class="nav-item" data-nav="gaps">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Missing Logs
+          <span class="nav-badge amber" id="badge-gaps">0</span>
+        </button>
+
+        <button class="nav-item" data-nav="proof">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          Proof Check
+          <span class="nav-badge blue" id="badge-proof">NEW</span>
+        </button>
+
+        <button class="nav-item" id="navReportBtn" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Reports
+        </button>
+
+        <button class="nav-item" data-nav="history">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><polyline points="12 7 12 12 15 15"/></svg>
+          My History
+          <span class="nav-badge blue" id="badge-history">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card-mini" id="sidebarUserCard" data-nav="history" title="Open account & history">
+          <div class="user-avatar" id="sidebarAvatar">AR</div>
+          <div style="min-width:0; flex:1;">
+            <div class="user-name" id="sidebarUserName">Investigator</div>
+            <div class="user-role" id="sidebarUserRole">Ready</div>
+          </div>
+          <button type="button" class="signout-mini-btn" id="btnSidebarSignOut" title="Sign Out" aria-label="Sign Out">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+        <div class="forensic-status-box" style="margin-top:8px;">
+          <span class="status-dot-green"></span>
+          <div>
+            <div class="forensic-status-title">Check Mode</div>
+            <div class="forensic-status-state" id="sidebarModeLabel">Ready</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-wave" aria-hidden="true"></div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-col">
+      <!-- Slim Floating Top Bar -->
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+          <div class="status-pill" id="topStatusPill">
+            <span class="status-dot-green"></span>
+            <span>Status: <strong id="topStatusText">Ready</strong></span>
+            <svg class="ecg-svg" width="52" height="20" viewBox="0 0 52 20" fill="none" aria-hidden="true">
+              <polyline points="0,11 10,11 14,11 17,5 21,17 25,2 29,14 33,11 52,11" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="hud-clock" aria-label="Current time">
+            <svg class="clock-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+            <div>
+              <div class="hud-clock-time" id="liveClockTime">--:--:--</div>
+              <div class="hud-clock-date" id="liveClockDate">---</div>
+            </div>
+          </div>
+          <button class="icon-btn" id="btnStartTour" title="Quick Step-by-Step Guide" aria-label="Quick Guide">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-dot" id="alertNotifCount" style="display:none;">0</span>
+          </button>
+          <button class="btn btn-sm btn-primary" id="btnQuickReport" title="Open Summary Report">Report</button>
+          <button class="user-pill-top" id="topUserPill" title="Account & Saved History">
+            <span class="user-avatar-sm" id="topAvatar">AR</span>
+            <span class="user-pill-name" id="topUserName">Account</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Active Page View -->
+      <main class="content" id="mainContent"></main>
+    </div>
+  </div>
+
+  <!-- Single Log Line Viewer Modal -->
+  <div class="modal-backdrop" id="evidenceModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="view-eyebrow">ORIGINAL LOG RECORD</div>
+          <h2 id="evModalTitle">EVD-0000</h2>
+        </div>
+        <button class="btn btn-sm" id="closeEvModal">✕ Close</button>
+      </div>
+      <div id="evModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Summary Report Modal -->
+  <div class="modal-backdrop" id="reportModal" role="dialog" aria-modal="true">
+    <div class="modal modal-wide">
+      <div class="modal-head no-print">
+        <div>
+          <div class="view-eyebrow">SUMMARY REPORT</div>
+          <h2>What Happened &amp; What Proof Supports It</h2>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-sm" id="btnSaveReportToHistory">Save to History</button>
+          <button class="btn btn-sm" id="btnCopyMd">Copy Text</button>
+          <button class="btn btn-sm btn-primary" id="btnDownloadReportJson">Download File</button>
+          <button class="btn btn-sm btn-green" id="btnPrintReport">Print / Save PDF</button>
+          <button class="btn btn-sm" id="closeReportModal">✕</button>
+        </div>
+      </div>
+      <div id="reportModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/data-generator.js"></script>
+  <script src="js/engines.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
